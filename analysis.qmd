@@ -1,26 +1,37 @@
 ---
-title: "Untitled"
+title: "Palmer Penguins Analysis"
 format: html
 editor: visual
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+\
 
 ```{r}
-1 + 1
+#load Libraries
+#| message: false
+
+library(palmerpenguins)
+library(tidyverse)
 ```
 
-You can add options to executable code like this
+\
 
 ```{r}
-#| echo: false
-2 * 2
+#data summary
+summary(penguins)
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+```{r}
+#Flipper Length vs. Body Mass
+#| id: fig-flipper-mass
+#| fig-cap: "Scatterplot showing the relationship between flipper length and body mass across three penguin species."
+#| warning: false
+
+ggplot(data = penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point() +
+  labs(x = "Flipper Length (mm)", 
+       y = "Body Mass (g)") +
+  theme_minimal()
+```
+
+\
