@@ -35,3 +35,73 @@ ggplot(data = penguins, aes(x = flipper_length_mm, y = body_mass_g, color = spec
 ```
 
 \
+
+---
+# Keep your existing YAML header at the top
+---
+
+## Part 2: Historical Life Tables (Person B)
+
+## Load Libraries
+
+```{r}
+#| message: false
+library(HistData)
+library(tidyverse)
+```
+
+## Data Preparation and Summary
+
+We filter the `Breslau` dataset to include only individuals who survived past early childhood ($\ge 5$ years of age).
+
+```{r}
+# Filter the data
+breslau_filtered <- Breslau %>% 
+  filter(age >= 5)
+
+# Display summary table
+summary(breslau_filtered)
+```
+
+---
+# Keep your existing YAML header at the top
+---
+
+## Part 2: Historical Life Tables (Person B)
+
+## Load Libraries
+
+```{r}
+#| message: false
+library(HistData)
+library(tidyverse)
+```
+
+## Data Preparation and Summary
+
+We filter the `Breslau` dataset to include only individuals who survived past early childhood ($\ge 5$ years of age).
+
+```{r}
+# Filter the data
+breslau_filtered <- Breslau %>% 
+  filter(age >= 5)
+
+# Display summary table
+summary(breslau_filtered)
+```
+
+## Age at Death vs. Number of Deaths
+
+The distribution of the number of deaths across different age groups is visualized in @fig-breslau-plot.
+
+```{r}
+# Filter the data to age >= 5
+breslau_filtered <- Breslau %>% 
+  filter(age >= 5)
+
+# Generate the plot using 'total' for the number of deaths
+ggplot(data = breslau_filtered, aes(x = age, y = total)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Age at Death", y = "Total Number of Deaths") +
+  theme_minimal()
+```
